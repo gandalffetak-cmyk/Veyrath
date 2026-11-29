@@ -1765,6 +1765,107 @@ html[data-vr-v8="on"][data-scene="citadel"]:not([data-ornament="off"]) #detail .
  display:none;
  }
 }
+</style><style id="veyrath-citadel-library">
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] {
+ --vf-library-line:linear-gradient(90deg,#d4a678b8,#a97a8e56 55%,transparent);
+ --vf-library-accent:#f1d5a7;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] > h2 {
+ margin:0;
+ padding:6px 0 11px;
+ font-size:clamp(26px,3vw,40px);
+ color:var(--vf-library-accent);
+ text-shadow:0 2px 8px #08050c;
+ background:var(--vf-library-line) left bottom/100% 1px no-repeat;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] > .muted {
+ margin-block:9px 14px;
+ color:#dec5bb;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .categorytiles {
+ gap:9px;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));
+ margin:16px 0 18px;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .categorytile {
+ justify-content:center;
+ min-width:0;
+ min-height:108px;
+ gap:8px;
+ margin:0;
+ color:#f5e0c0!important;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .vf-category-label {
+ display:block;
+ overflow-wrap:anywhere;
+ font:600 14px/1.22 Georgia,serif;
+}
+html[data-vr-v8="on"][data-scene="citadel"]:not([data-ornament="off"]) #library[data-library-view="rules"] .categorytile {
+ border-image:var(--vf-gold-corners) 32 / 23px stretch!important;
+ background:var(--vf-library-category-fill,var(--vf-fine-panel)) padding-box!important;
+ box-shadow:inset 0 -1px #b5857266,0 4px 12px #0b050f72;
+ filter:none;
+}
+html[data-vr-v8="on"][data-scene="citadel"]:not([data-ornament="off"]) #library[data-library-view="rules"] .categorytile:hover {
+ --vf-library-category-fill:radial-gradient(ellipse at 50% 17%,#6d3c8b79,transparent 72%),var(--vf-fine-panel);
+}
+html[data-vr-v8="on"][data-scene="citadel"]:not([data-ornament="off"]) #library[data-library-view="rules"] .categorytile[aria-pressed="true"] {
+ --vf-library-category-fill:radial-gradient(ellipse at 50% 100%,#9d5cbaa6,transparent 80%),var(--vf-glass);
+ color:#ffecc8!important;
+ box-shadow:inset 0 -2px #d3a3e5,0 0 13px #a45abd5e;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .categorytile > .vrv8-icon {
+ flex-shrink:0;
+ width:43px;
+ height:43px;
+ margin:0;
+ padding:4px;
+ border:1px solid #b89172;
+ border-radius:50%;
+ background:radial-gradient(ellipse at 44% 38%,#623e7a,#1d1127 75%);
+ box-shadow:0 0 8px #ab68cb4d;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .vr-library-filters {
+ box-sizing:border-box;
+ width:min(440px,100%);
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .vr-library-filters label {
+ color:var(--vf-library-accent);
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .vr-library-filters input {
+ min-height:38px;
+ border-color:#976e62;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .vr-library-skill-section > h3 {
+ color:var(--vf-library-accent);
+ border-bottom:1px solid #a780695e;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .rule-card {
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .rule-card h3 {
+ color:#f7ddba;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .rule-card > small {
+ color:#dec4ae;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .rule-card summary {
+ color:#e9cca6;
+}
+@media(max-width:760px) {
+ html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .categorytiles {
+  gap:7px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,103px),1fr));
+ }
+ html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .categorytile {
+  min-height:90px;
+ }
+ html[data-vr-v8="on"][data-scene="citadel"] #library[data-library-view="rules"] .categorytile > .vrv8-icon {
+  width:36px;
+  height:36px;
+ }
+}
 </style></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <filter id="vf-ornament-alpha" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 1.35 1.35 1.35 0 -.14"/>
@@ -2039,16 +2140,17 @@ function drawLibraryCategories(p){
  nav.setAttribute('role','group');
  nav.setAttribute('aria-label','Kategorie knihovny');
  for(const cat of categories){
-  const button=btn(cat==='Skilly'?'Dovednosti':cat,nav,()=>{
+  const button=btn('',nav,()=>{
    if(libraryCategory===cat)return;
    libraryCategory=cat;
    drawLibrary();
    p.querySelector('.categorytile.active')?.focus({preventScroll:true});
   });
   button.className='categorytile';
+  el('span',cat==='Skilly'?'Dovednosti':cat,button).className='vf-category-label';
   button.classList.toggle('active',libraryCategory===cat);
   button.setAttribute('aria-pressed',String(libraryCategory===cat));
-  addNavIcon(button,categoryIcon(cat));
+  addNavIcon(button,cat==='Společníci'?cat:categoryIcon(cat));
  }
 }
 const vrSkillGroupOrder=['Bojové','Fyzické','Zlodějské','Znalostní','Sociální','Přežití','Magické školy','Ostatní'];
@@ -2098,7 +2200,7 @@ function drawLibraryResults(results,rows,drawCard){
   for(const row of skills.get(group))drawCard(grid,row);
  }
 }
-function drawLibrary(message=''){if(!libraryOpen)return;let p=$('library');p.replaceChildren();el('h2',worldOpen?'Svět Veyrath':'Knihovna Veyrath',p);if(worldOpen&&!libraryEdit)worldHeader(p);el('p',isAdmin?'Správa herního obsahu · PJ':'Zveřejněný herní obsah',p).className='muted';let controls=el('div',undefined,p);controls.className='tabs';btn('Načíst znovu',controls,fetchLibrary).disabled=libraryBusy;if(isAdmin&&(worldOpen||vrPL82Mode==='official'))btn('+ Nová položka',controls,()=>{libraryEdit={category:libraryCategory||categories[0],name:'',description:'',requirements:'',data:{},published:false};drawLibrary()}).disabled=libraryBusy;if(message)el('p',message,p).setAttribute('role','status');if(libraryEdit&&isAdmin){drawLibraryForm(p);return}if(!worldOpen)drawLibraryCategories(p);if(!worldOpen){vrPL82Controls(p);if(vrPL82Mode==='players'){let shared=el('div',undefined,p);vrPL82Pane(shared);return;}}let filters=el('div',undefined,p);filters.className='vr-library-filters';let search=libraryField(filters,'Vyhledat',librarySearch);let results=el('div',undefined,p);function fill(){results.replaceChildren();let rows=libraryRows.filter(r=>(!libraryCategory?r.category!=='Svět Veyrath':r.category===libraryCategory)&&[r.name,r.description,r.requirements].join(' ').toLocaleLowerCase('cs').includes(librarySearch.toLocaleLowerCase('cs')));drawLibraryResults(results,rows,drawCard)}function drawCard(grid,r){let card=el('section',undefined,grid);card.className='rule-card';let mark=el('span','',card);mark.className='librarymark';addNavIcon(mark,categoryIcon(r.category));if(validImage(r.data?.image)){let im=el('img',undefined,card);im.src=r.data.image;im.alt='';im.style.cssText='width:64px;height:64px;object-fit:cover;border-radius:8px;float:right;margin-left:8px'}let skillTitle=el('h3',r.name,card);if(r.data?.skillColor)skillTitle.style.color=r.data.skillColor;el('small',(r.category==='Skilly'?'Dovednosti':r.category)+(r.data?.skillGroup?' · '+r.data.skillGroup:'')+(isAdmin?(r.published?' · Zveřejněno':' · Koncept'):''),card);if(r.category==='Rasy')vrRacePair(card,r.name);let details=el('details',undefined,card);el('summary','Podrobnosti',details);if(r.description)el('p',r.description,details).className='rule-text';if(r.requirements)el('p','Požadavky: '+r.requirements,details).className='rule-text';if(r.data&&Object.keys(r.data).length){let chips=el('div',undefined,details);chips.className='chips';for(const [k,v] of Object.entries(r.data)){if(k==='image'||k==='vrMagicSpec')continue;el('span',formatItemValue(k,v),chips).className='chip'}};if(vrIsMagicCategory(r.category))vrMagicDetails(details,vrMagicSpec(r));if(vrIsMagicCategory(r.category)||['Zbraně','Zbroje','Předměty'].includes(r.category))vrMark167(card,r,r.category);let actions=el('div',undefined,card);actions.className='tabs';if(isAdmin){btn('Upravit',actions,()=>{libraryEdit={...r};drawLibrary()});btn('Smazat',actions,async()=>{if(!confirm('Opravdu odstranit položku '+r.name+'?'))return;await libraryWrite(()=>db.from('rule_library').delete().eq('id',r.id).select('id').single())})}if(vrLibraryGrantAllowed72()&&r.published===true&&vrLibraryGrantCategories72.includes(r.category))btn('Předat hráči',actions,()=>vrLibraryGrant72(r));const mapping={'Skilly':'skills','Schopnosti':'abilities','Magie':'magic','Odborná povolání':'jobs','Zbraně':'items','Zbroje':'items','Předměty':'items'};if(r.published&&!adminMode&&ready&&selected&&(mapping[r.category]||r.category==='Rasy'))btn('Přidat do vybrané postavy',actions,()=>{let c=state.find(x=>x.id===selected);if(!c||!ready)return;if(r.category==='Rasy'){if(!confirm('Nastavit rasu postavy '+c.name+' na '+r.name+'?'))return;c.race=r.name}else{let k=mapping[r.category];if(c[k].some(x=>x.libraryId===r.id||((k==='skills'||k==='jobs')&&x.name===r.name))){alert('Položka již v deníku existuje.');return}c[k].push({name:r.name,value:r.description||'',libraryId:r.id,...(vrIsMagicCategory(r.category)?vrMagicCopy(r):{}),...(k==='skills'?{...vrSkillMeta(r),rank:0,bonus:0}:k==='jobs'?{rank:'Novic',xp:0}:{}),...(k==='items'?{equipment:{...r.data},category:r.category,quantity:1,equipped:false}: {})})}save();render();drawLibrary('Přidáno do deníku: '+c.name+' (ukládá se online).')})}search.oninput=()=>{librarySearch=search.value;fill()};fill()}
+function drawLibrary(message=''){if(!libraryOpen)return;let p=$('library');p.dataset.libraryView=worldOpen?'world':'rules';p.replaceChildren();el('h2',worldOpen?'Svět Veyrath':'Knihovna Veyrath',p);if(worldOpen&&!libraryEdit)worldHeader(p);el('p',isAdmin?'Správa herního obsahu · PJ':'Zveřejněný herní obsah',p).className='muted';let controls=el('div',undefined,p);controls.className='tabs';btn('Načíst znovu',controls,fetchLibrary).disabled=libraryBusy;if(isAdmin&&(worldOpen||vrPL82Mode==='official'))btn('+ Nová položka',controls,()=>{libraryEdit={category:libraryCategory||categories[0],name:'',description:'',requirements:'',data:{},published:false};drawLibrary()}).disabled=libraryBusy;if(message)el('p',message,p).setAttribute('role','status');if(libraryEdit&&isAdmin){drawLibraryForm(p);return}if(!worldOpen)drawLibraryCategories(p);if(!worldOpen){vrPL82Controls(p);if(vrPL82Mode==='players'){let shared=el('div',undefined,p);vrPL82Pane(shared);return;}}let filters=el('div',undefined,p);filters.className='vr-library-filters';let search=libraryField(filters,'Vyhledat',librarySearch);let results=el('div',undefined,p);function fill(){results.replaceChildren();let rows=libraryRows.filter(r=>(!libraryCategory?r.category!=='Svět Veyrath':r.category===libraryCategory)&&[r.name,r.description,r.requirements].join(' ').toLocaleLowerCase('cs').includes(librarySearch.toLocaleLowerCase('cs')));drawLibraryResults(results,rows,drawCard)}function drawCard(grid,r){let card=el('section',undefined,grid);card.className='rule-card';let mark=el('span','',card);mark.className='librarymark';addNavIcon(mark,categoryIcon(r.category));if(validImage(r.data?.image)){let im=el('img',undefined,card);im.src=r.data.image;im.alt='';im.style.cssText='width:64px;height:64px;object-fit:cover;border-radius:8px;float:right;margin-left:8px'}let skillTitle=el('h3',r.name,card);if(r.data?.skillColor)skillTitle.style.color=r.data.skillColor;el('small',(r.category==='Skilly'?'Dovednosti':r.category)+(r.data?.skillGroup?' · '+r.data.skillGroup:'')+(isAdmin?(r.published?' · Zveřejněno':' · Koncept'):''),card);if(r.category==='Rasy')vrRacePair(card,r.name);let details=el('details',undefined,card);el('summary','Podrobnosti',details);if(r.description)el('p',r.description,details).className='rule-text';if(r.requirements)el('p','Požadavky: '+r.requirements,details).className='rule-text';if(r.data&&Object.keys(r.data).length){let chips=el('div',undefined,details);chips.className='chips';for(const [k,v] of Object.entries(r.data)){if(k==='image'||k==='vrMagicSpec')continue;el('span',formatItemValue(k,v),chips).className='chip'}};if(vrIsMagicCategory(r.category))vrMagicDetails(details,vrMagicSpec(r));if(vrIsMagicCategory(r.category)||['Zbraně','Zbroje','Předměty'].includes(r.category))vrMark167(card,r,r.category);let actions=el('div',undefined,card);actions.className='tabs';if(isAdmin){btn('Upravit',actions,()=>{libraryEdit={...r};drawLibrary()});btn('Smazat',actions,async()=>{if(!confirm('Opravdu odstranit položku '+r.name+'?'))return;await libraryWrite(()=>db.from('rule_library').delete().eq('id',r.id).select('id').single())})}if(vrLibraryGrantAllowed72()&&r.published===true&&vrLibraryGrantCategories72.includes(r.category))btn('Předat hráči',actions,()=>vrLibraryGrant72(r));const mapping={'Skilly':'skills','Schopnosti':'abilities','Magie':'magic','Odborná povolání':'jobs','Zbraně':'items','Zbroje':'items','Předměty':'items'};if(r.published&&!adminMode&&ready&&selected&&(mapping[r.category]||r.category==='Rasy'))btn('Přidat do vybrané postavy',actions,()=>{let c=state.find(x=>x.id===selected);if(!c||!ready)return;if(r.category==='Rasy'){if(!confirm('Nastavit rasu postavy '+c.name+' na '+r.name+'?'))return;c.race=r.name}else{let k=mapping[r.category];if(c[k].some(x=>x.libraryId===r.id||((k==='skills'||k==='jobs')&&x.name===r.name))){alert('Položka již v deníku existuje.');return}c[k].push({name:r.name,value:r.description||'',libraryId:r.id,...(vrIsMagicCategory(r.category)?vrMagicCopy(r):{}),...(k==='skills'?{...vrSkillMeta(r),rank:0,bonus:0}:k==='jobs'?{rank:'Novic',xp:0}:{}),...(k==='items'?{equipment:{...r.data},category:r.category,quantity:1,equipped:false}: {})})}save();render();drawLibrary('Přidáno do deníku: '+c.name+' (ukládá se online).')})}search.oninput=()=>{librarySearch=search.value;fill()};fill()}
 const equipmentFields={Zbraně:{damage:'Zranění',range:'Dosah',weight:'Hmotnost',price:'Cena',properties:'Vlastnosti',ammoType75:'Typ požadované munice (volitelně)',capacity75:'Kapacita nabití (1–100)',reloadLimit75c:'Max. kusů na jedno nabití (prázdné = do plna)',reloadAction75b:'Cena nabíjení v boji'},Zbroje:{protection:'Ochrana',weight:'Hmotnost',price:'Cena',properties:'Vlastnosti a omezení'},Předměty:{weight:'Hmotnost',price:'Cena',properties:'Vlastnosti a použití',itemUse75:'Automatické použití',restore75:'Obnova (např. 8 nebo 1k8+2)',charges75:'Počet použití (1–1000)',useAction75b:'Cena použití v boji',ammoSupply75:'Typ munice (volitelně)'}};
 const valueLabels=Object.assign({},...Object.values(equipmentFields));
 function displayValues(p,data){for(const [k,v] of Object.entries(data||{})){el('p',(valueLabels[k]||k)+': '+(typeof v==='object'?JSON.stringify(v):String(v)),p).className='rule-text'}}
