@@ -1396,6 +1396,131 @@ html[data-vr-v8="on"][data-scene="citadel"] .vf-perimeter::before {
   --vf-perimeter-top:48px;
  }
 }
+</style><style id="veyrath-citadel-profile">
+html[data-vr-v8="on"][data-scene="citadel"] body #detail .hero.vr-hero-v16:has(.ar-hud) {
+ position:relative;
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 35% 68%,#9855dd36,transparent 38%),
+  radial-gradient(ellipse at 82% 75%,#7e43c52b,transparent 36%),
+  var(--vf-glass) padding-box!important;
+}
+
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud)::before {
+ content:"";
+ position:absolute;
+ inset:1px;
+ z-index:-1;
+ pointer-events:none;
+ border-radius:inherit;
+ background:
+  linear-gradient(90deg,#100b17ed 0%,#170f2370 39%,#100b17ea 73%),
+  var(--vf-scene) center 48%/cover no-repeat;
+ opacity:.7;
+ mask-image:radial-gradient(ellipse at 48% 58%,#000 34%,transparent 90%);
+}
+
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .vr-hero-bio h2 {
+ color:#f4d9a8;
+ font-size:clamp(25px,3.4cqw,46px);
+ text-shadow:0 2px 8px #090410;
+}
+
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .portrait {
+ position:relative;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ background:
+  radial-gradient(ellipse at 53% 54%,#ad61ef40,transparent 72%),
+  linear-gradient(150deg,#322343,#120b1b);
+ border:1px solid #c4a177;
+ border-radius:10px;
+ box-shadow:0 0 0 3px #3f265477,0 0 30px #9864cf47,inset 0 0 10px #08050c;
+}
+
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .portrait img {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.vr-citadel-portrait-placeholder {display:none}
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .portrait:has(.vr-citadel-portrait-placeholder) {
+ font-size:0;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .portrait:has(.vr-citadel-portrait-placeholder) img {
+ display:none;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .vr-citadel-portrait-placeholder {
+ display:grid;
+ gap:8px;
+ justify-items:center;
+ color:#e8cba8;
+ padding:8px;
+ text-align:center;
+ font:600 12px/1.3 Georgia,serif;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .vr-citadel-portrait-placeholder::before {
+ content:"";
+ width:15px;
+ height:15px;
+ transform:rotate(45deg);
+ border:1px solid #d3acdd;
+ background:linear-gradient(135deg,#cb8df1,#5d337b);
+ box-shadow:0 0 12px #c084ef78;
+}
+
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .ar-track {
+ border-color:#bd9769;
+ box-shadow:inset 0 0 5px #070309,0 0 0 1px #66465a;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .ar-track::before,
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .ar-track::after {
+ border-color:#e2b884;
+ background:linear-gradient(135deg,#ffdfa3,#93653b 42%,#2f1e2f 55%,#b975cf);
+}
+html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .herostats .vr-fxmanage {
+ border-color:#9a765c;
+ color:#f0d6b7;
+ padding:5px 9px;
+}
+
+html[data-vr-v8="on"][data-scene="citadel"]:not([data-ornament="off"]) #workspace :is(aside,.navtabs) button:not([hidden]) {
+ border-image:none!important;
+ border:1px solid #705566!important;
+ background:var(--vf-control-surface,linear-gradient(155deg,#261c2e,#15101b 58%,#100d15)) padding-box!important;
+ box-shadow:inset 0 -1px #a582654d;
+}
+html[data-vr-v8="on"][data-scene="citadel"] #workspace :is(aside,.navtabs) button:is(.active,[aria-current="page"],[aria-pressed="true"]) {
+ --vf-control-surface:radial-gradient(ellipse at 45% 100%,#8243a9,#382344 55%,#20152f);
+ border-color:#cda176!important;
+ box-shadow:inset 0 -2px #d6a7ee,0 0 11px #a44ad450;
+}
+
+@media(min-width:1300px){
+ html[data-vr-v8="on"][data-scene="citadel"] body #detail .hero.vr-hero-v16:has(.ar-hud) {
+  grid-template-columns:minmax(172px,.8fr) minmax(150px,1fr) minmax(0,2.5fr);
+  grid-template-areas:"identity portrait resources" "highlights portrait resources";
+  grid-template-rows:auto 1fr;
+ }
+ html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .vr-hero-identity {
+  display:contents;
+ }
+ html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .vr-hero-bio {
+  grid-area:identity;
+ }
+ html[data-vr-v8="on"][data-scene="citadel"] #detail .hero:has(.ar-hud) .portrait {
+  grid-area:portrait;
+  width:100%;
+  height:auto;
+  min-height:242px;
+  align-self:stretch;
+  border-radius:46% 46% 10px 10px / 17% 17% 10px 10px;
+ }
+}
 </style></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <filter id="vf-ornament-alpha" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 1.35 1.35 1.35 0 -.14"/>
@@ -1642,8 +1767,8 @@ function vrCharacterTitle(c){return typeof c.title==='string'&&c.title.trim()?c.
 function vrTitleField(p,c){let i=field(p,c,'title','Titul (zobrazení)');i.value=vrCharacterTitle(c);i.maxLength=80;i.placeholder='Dobrodruh';i.oninput=()=>{c.title=i.value;save();let h=$('detail').querySelector('.vr-hero-title');if(h)h.textContent=vrCharacterTitle(c)}}
 function vrHeroTop(c){let skills=(c.skills||[]).map(j=>({j,points:vrSkillInvested(j)})).filter(x=>x.points>0&&x.j.name).sort((a,b)=>b.points-a.points||a.j.name.localeCompare(b.j.name,'cs')).slice(0,3);let jobs=(c.jobs||[]).filter(j=>j.name).map(j=>({j,stats:vrProfStats(j.xp)})).sort((a,b)=>b.stats.xp-a.stats.xp||a.j.name.localeCompare(b.j.name,'cs')).slice(0,3);return {skills,jobs}}
 function vrHeroHighlights(h,c){let right=el('div',undefined,h);right.className='vr-hero-highlights';let top=vrHeroTop(c);for(let [label,key,rows] of [['Dovednosti','Dovednosti',top.skills],['Odborná povolání','Povolání',top.jobs]]){let group=el('section',undefined,right);group.className='vr-hero-topgroup';let title=btn(label,group,()=>{editing=false;tab=key;render()});title.className='vr-hero-toplink';addNavIcon(title,key);title.title='Otevřít '+label.toLocaleLowerCase('cs');if(!rows.length)el('small',key==='Dovednosti'?'Zatím bez investovaných bodů':'Zatím bez povolání',group).className='vr-hero-empty';for(let x of rows){let row=el('div',undefined,group);row.className='vr-hero-toprow';let name=el('strong',x.j.name,row);name.title=x.j.name;vrV8Icon(name,vrV8IconName(x.j.name)||(key==='Dovednosti'?'skills':'jobs'));let sub=el('small',key==='Dovednosti'?x.points+' / 50 b. · hodn. '+vrSkillRank(x.j):x.stats.rank+' · '+x.stats.xp.toLocaleString('cs-CZ')+' XP',row);let bonus=el('span','+'+(key==='Dovednosti'?vrSkillBonus(c,x.j):x.stats.bonus),row);bonus.className='vr-hero-topbonus';}}}
-function hero(p,c){let h=el('section',undefined,p);h.className='hero vr-hero-v16';let identity=el('div',undefined,h);identity.className='vr-hero-identity';let pic=el('div',undefined,identity);pic.className='portrait';if(typeof c.portrait==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(c.portrait)){let im=el('img',undefined,pic);im.src=c.portrait;im.alt='Portrét postavy'}else if(vrCharacterArt(c)){let im=el('img',undefined,pic);im.src=vrCharacterArt(c);im.alt='Výchozí rasový portrét';im.style.objectPosition='center top'}else pic.textContent=(c.name||'?').slice(0,1).toUpperCase();let info=el('div',undefined,identity);info.className='vr-hero-bio';el('h2',c.name,info);el('div',vrCharacterTitle(c),info).className='vr-hero-title';el('small',[c.race,c.role].filter(Boolean).join(' · '),info);if(adminMode)el('small','Vlastník: '+(owners.get(c.id)===user.id?'tvůj účet':owners.get(c.id)),info);let stats=el('div',undefined,h);stats.className='herostats';el('div','Arkánová citadela',stats).className='vrv8-hud-caption';for(const [label,k,m] of [['Životy','hp','maxhp'],['Energie','energy','maxenergy'],['Mana','mana','maxmana']]){let r=el('div',undefined,stats);r.className='statrow '+k+'stat';let lab=el('span',undefined,r);let ico=el('img',undefined,lab);ico.className='vr-resource-art';ico.alt='';ico.src=({"hp": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffb1a0%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23dc354d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236b1026%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url%28%23a%29%22%20stroke%3D%22%23ffb1a0%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2028C9%2022%202%2017%202%209C2%201%2012%200%2016%207C20%200%2030%201%2030%209C30%2017%2023%2023%2016%2028Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9%2012Q11%207%2014%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.65%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "energy": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f7ffb2%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%2383d65c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23205e26%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url%28%23a%29%22%20stroke%3D%22%23f7ffb2%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%201L5%2018H14L11%2031L28%2012H18L22%201Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9%2012Q11%207%2014%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.65%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "mana": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23b0ecff%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23388ddd%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2316396b%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url%28%23a%29%22%20stroke%3D%22%23b0ecff%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%201C12%208%205%2015%205%2021A11%2011%200%200%200%2027%2021C27%2015%2020%208%2016%201Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9%2012Q11%207%2014%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.65%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"})[k];lab.append(document.createTextNode(label));vrV8Icon(lab,({hp:'heart',energy:'energy',mana:'mana'})[k],ico);let b=el('div',undefined,r);b.className='bar';el('div',undefined,b).style.width=Math.max(0,Math.min(100,Number(c[k])/Math.max(1,Number(c[m]))*100))+'%';el('span',c[k]+' / '+c[m],r)}vrLevelInfo(stats,c);let v8level=el('div',undefined,info);v8level.className='vrv8-level';el('span','Úroveň',v8level);el('b',String(c.level??1),v8level);el('p','Úroveň '+(c.level??1),info).className='xpvalue';coinRow(info,c,false);vrHeroHighlights(h,c)}
-function portraitField(p,c){let l=el('label','Portrét postavy',p);let f=el('input',undefined,l);f.type='file';f.accept='image/png,image/jpeg,image/webp';f.onchange=()=>{let file=f.files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8*1024*1024){alert('Vyber PNG, JPEG nebo WebP do 8 MB.');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas'),scale=Math.min(1,320/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);c.portrait=canvas.toDataURL('image/jpeg',.82);save();render()};img.onerror=()=>alert('Obrázek nelze načíst.');img.src=reader.result};reader.readAsDataURL(file)};if(c.portrait)btn('Odstranit portrét',p,()=>{delete c.portrait;save();render()})}
+function hero(p,c){let h=el('section',undefined,p);h.className='hero vr-hero-v16';let identity=el('div',undefined,h);identity.className='vr-hero-identity';let pic=el('div',undefined,identity);pic.className='portrait';const hasCustomPortrait=validImage(c.portrait);if(hasCustomPortrait){let im=el('img',undefined,pic);im.src=c.portrait;im.alt='Portrét postavy'}else if(vrCharacterArt(c)){let im=el('img',undefined,pic);im.src=vrCharacterArt(c);im.alt='Výchozí rasový portrét';im.style.objectPosition='center top'}else pic.textContent=(c.name||'?').slice(0,1).toUpperCase();if(!hasCustomPortrait)el('span','Vlastní portrét',pic).className='vr-citadel-portrait-placeholder';let info=el('div',undefined,identity);info.className='vr-hero-bio';el('h2',c.name,info);el('div',vrCharacterTitle(c),info).className='vr-hero-title';el('small',[c.race,c.role].filter(Boolean).join(' · '),info);if(adminMode)el('small','Vlastník: '+(owners.get(c.id)===user.id?'tvůj účet':owners.get(c.id)),info);let stats=el('div',undefined,h);stats.className='herostats';el('div','Arkánová citadela',stats).className='vrv8-hud-caption';for(const [label,k,m] of [['Životy','hp','maxhp'],['Energie','energy','maxenergy'],['Mana','mana','maxmana']]){let r=el('div',undefined,stats);r.className='statrow '+k+'stat';let lab=el('span',undefined,r);let ico=el('img',undefined,lab);ico.className='vr-resource-art';ico.alt='';ico.src=({"hp": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffb1a0%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23dc354d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236b1026%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url%28%23a%29%22%20stroke%3D%22%23ffb1a0%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2028C9%2022%202%2017%202%209C2%201%2012%200%2016%207C20%200%2030%201%2030%209C30%2017%2023%2023%2016%2028Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9%2012Q11%207%2014%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.65%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "energy": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f7ffb2%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%2383d65c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23205e26%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url%28%23a%29%22%20stroke%3D%22%23f7ffb2%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%201L5%2018H14L11%2031L28%2012H18L22%201Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9%2012Q11%207%2014%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.65%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "mana": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23b0ecff%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23388ddd%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2316396b%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url%28%23a%29%22%20stroke%3D%22%23b0ecff%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%201C12%208%205%2015%205%2021A11%2011%200%200%200%2027%2021C27%2015%2020%208%2016%201Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9%2012Q11%207%2014%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.65%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"})[k];lab.append(document.createTextNode(label));vrV8Icon(lab,({hp:'heart',energy:'energy',mana:'mana'})[k],ico);let b=el('div',undefined,r);b.className='bar';el('div',undefined,b).style.width=Math.max(0,Math.min(100,Number(c[k])/Math.max(1,Number(c[m]))*100))+'%';el('span',c[k]+' / '+c[m],r)}vrLevelInfo(stats,c);let v8level=el('div',undefined,info);v8level.className='vrv8-level';el('span','Úroveň',v8level);el('b',String(c.level??1),v8level);el('p','Úroveň '+(c.level??1),info).className='xpvalue';coinRow(info,c,false);vrHeroHighlights(h,c)}
+function portraitField(p,c){let l=el('label','Portrét postavy',p);let f=el('input',undefined,l);f.type='file';f.accept='image/png,image/jpeg,image/webp';f.onchange=()=>{let file=f.files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8*1024*1024){alert('Vyber PNG, JPEG nebo WebP do 8 MB.');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas'),scale=Math.min(1,640/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);c.portrait=canvas.toDataURL('image/jpeg',.82);save();render()};img.onerror=()=>alert('Obrázek nelze načíst.');img.src=reader.result};reader.readAsDataURL(file)};if(c.portrait)btn('Odstranit portrét',p,()=>{delete c.portrait;save();render()})}
 function quick(p,c){if(!c.attrs.length)return;let q=el('section',undefined,p);q.className='quick';el('h3','Atributy',q);for(const a of c.attrs){let tile=el('div',undefined,q);tile.className='attrtile';el('small',a.name,tile);el('strong',a.value,tile)}}
 function renderEdit(){people();let p=$('detail');p.replaceChildren();let c=state.find(x=>x.id===selected);if(!c){el('h2',adminMode?'Žádné postavy k zobrazení':'Vytvoř svou první postavu',p);return}hero(p,c);let tabs=el('div',undefined,p);tabs.className='tabs navtabs';['Profil','Atributy','Boj','Dovednosti','Schopnosti','Magie','Trh a obchod','Povolání','Inventář','Deník'].forEach(t=>{let b=btn(({Profil:'◉',Atributy:'▥',Boj:'⚔',Dovednosti:'ϟ',Schopnosti:'✦',Magie:'✧',Povolání:'⚒',Inventář:'▣',Deník:'✎',Kostky:'⚄'}[t]||'')+' '+t,tabs,()=>{editing=false;tab=t;render()});b.textContent=t;addNavIcon(b,t);if(t===tab)b.className='active'});el('hr',undefined,p);if(tab==='Profil'){let g=grid(p);[['name','Jméno'],['race','Rasa'],['role','Zaměření'],['age','Věk'],['height','Výška']].forEach(([k,l])=>field(g,c,k,l));vrTitleField(g,c);portraitField(p,c);field(p,c,'story','Příběh a vzhled','area');if(!adminMode){let b=btn('Smazat postavu',p,()=>{if(confirm('Opravdu smazat postavu?')){state=state.filter(x=>x!==c);selected=state[0]?.id;save();render()}});b.className='danger'}}else if(tab==='Atributy'){attrsView(p,c,true)}else if(tab==='Boj'){let g=grid(p);meter(g,c,'hp','maxhp','Životy');meter(g,c,'energy','maxenergy','Energie');manaMeter(g,c);field(g,c,'defense','Obrana','number');field(g,c,'attack','Útok','number');levelXP(p,c);vrRestPanel(p,c)}else if(tab==='Dovednosti')vrSkillsView(p,c,true);else if(tab==='Schopnosti')vrMagicView(p,c,'abilities',true);else if(tab==='Magie'){manaMeter(p,c);vrMagicView(p,c,'magic',true);}else if(tab==='Povolání')jobsView(p,c);else if(tab==='Inventář'){coinRow(p,c,true);inventory(p,c);quick(p,c)}else if(tab==='Deník')field(p,c,'notes','Poznámky z dobrodružství','area');else{let r=el('div',undefined,p);r.className='tabs';let out=el('h2','Vyber kostku',p);[4,6,8,10,12,20,100].forEach(n=>btn('k'+n,r,()=>{out.textContent='k'+n+': '+(1+Math.floor(Math.random()*n))}))}}$('add').onclick=()=>{if(!ready||adminMode)return;closeLibrary();let c=fresh();state.push(c);editing=true;selected=c.id;tab='Profil';save();render()};$('backup').onclick=()=>{if(adminMode)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='veyrath-zaloha.json';a.click();URL.revokeObjectURL(a.href)};$('import').onchange=async e=>{if(!ready||adminMode)return;try{let a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a)||!a.every(x=>x&&typeof x.name==='string'&&['attrs','skills','abilities','magic','jobs','items'].every(k=>Array.isArray(x[k])&&x[k].every(y=>y&&typeof y.name==='string'&&typeof y.value==='string'))))throw Error();if(confirm('Přidat postavy ze zálohy jako nové kopie?')){state.push(...a.map(x=>normalize({...x,id:crypto.randomUUID()})));selected=state[0]?.id;save();render()}}catch{alert('Neplatná záloha.')}e.target.value=''};const categories=['Rasy','Atributy','Skilly','Schopnosti','Magie','Odborná povolání','Zbraně','Zbroje','Předměty','Recepty','Pravidla','Herní mechaniky','Svět Veyrath','Společníci'];
 let worldOpen=false;let libraryOpen=false,libraryRows=[],libraryCategory='Rasy',librarySearch='',libraryEdit=null,libraryBusy=false,libraryEpoch=0;
